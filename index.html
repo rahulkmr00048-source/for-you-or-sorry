@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffeef2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #d12a5c;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            max-width: 600px;
+            padding: 0 20px;
+            margin-bottom: 30px;
+        }
+
+        .button-container {
+            position: relative;
+            height: 100px;
+            width: 300px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yes-btn {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        #no-btn {
+            background-color: #dcdcdc;
+            color: #333;
+            position: absolute;
+            top: 0;
+            left: 150px;
+        }
+
+        #apology-text {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 500px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Baby i am sorry?</h1>
+    <p>Baby I made a mistake i missed ur call and then not replying its not okk , but baby i love u and don't want u to go baby i apologize for hurting you. Please give ur fool a chance to make things right. Do you forgive me?</p>
+
+    <div class="button-container">
+        <button id="yes-btn" onclick="showApology()">Yes, I Forgive You</button>
+        <button id="no-btn" onmouseover="moveButton()">Not Yet</button>
+    </div>
+
+    <div id="apology-text">
+        <h2>Thank you! ❤️</h2>
+        <p>Baby u are absolute world to me. I promise to do better. Can we talk on call pls this time i wont miss , love u babu ❤️❤️❤️😘😘😘</p>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('no-btn');
+            const containerWidth = 300; 
+            const containerHeight = 100;
+
+            const randomX = Math.floor(Math.random() * (containerWidth - 80));
+            const randomY = Math.floor(Math.random() * (containerHeight - 40));
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function showApology() {
+            document.getElementById('yes-btn').style.display = 'none';
+            document.getElementById('no-btn').style.display = 'none';
+            document.querySelector('h1').style.display = 'none';
+            document.querySelector('p').style.display = 'none';
+            
+            document.getElementById('apology-text').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
